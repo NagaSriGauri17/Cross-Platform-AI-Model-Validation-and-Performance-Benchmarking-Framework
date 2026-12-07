@@ -6,3 +6,5 @@ models/
 __pycache__/
 reports/junit.xml
 .pytest_cache/
+reports/junit.xml
+.pytest_cache/
