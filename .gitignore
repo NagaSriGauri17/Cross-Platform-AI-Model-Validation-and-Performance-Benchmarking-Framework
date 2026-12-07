@@ -4,3 +4,5 @@ datasets/dog.jpg
 models/
 .venv/
 __pycache__/
+reports/junit.xml
+.pytest_cache/
