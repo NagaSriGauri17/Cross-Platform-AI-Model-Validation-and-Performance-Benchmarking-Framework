@@ -77,7 +77,31 @@ At this tolerance the check detected noise at scale 1e-5 but not 1e-6, where the
 
 **2. Pytest and report on the perturbed model** (scale 1e-2 export, `ONNX_PATH=models/resnet50_perturbed.onnx`): 69 failed, 76 passed. Failures: test_edge_cases 48 of 90, test_outputs 20 of 25, test_regression 1 of 1 (golden file). No torch_mps test failed, since that backend does not use the ONNX file. The generated report shows overall FAIL and 4 of 20 numerical checks passing (only the four torch_mps rows). The conversion, shape and backend-loading tests still pass because they do not check numerical values.
 
+Passing report (original model):
+
+![Passing report](reports/examples/pass_report.png)
+
+Failing report (perturbed model):
+
+![Failing report](reports/examples/fail_report.png)
+
 Example reports: `reports/examples/pass_baseline.html` and `reports/examples/fail_perturbed_weights.html`.
+
+## Repository layout
+
+    src/                 library code: model loading, ONNX export, runners, validation, benchmarking, reports
+    tests/               Pytest suite (+ golden/ regression reference)
+    configs/             backends and tolerances (validation_config.yaml)
+    main.py              runs tests + validation, writes reports/validation_report.{json,html}
+    export_model.py      PyTorch -> ONNX export with graph inspection
+    make_golden.py       creates the regression golden file
+    validate.py          cross-backend numerical validation (batch sizes x input sets)
+    edge_cases.py        synthetic edge-case images and invalid-input behaviour per backend
+    sanity_fail_check.py injected bug: normalization skipped on the ONNX path only
+    demo_regression.py   weight-noise sweep against the golden file
+    benchmark.py         latency/throughput (sustained.py: 2-minute run; diagnose_bench.py: slowdown checks)
+    check_accuracy.py    Imagenette accuracy sanity check
+    reports/examples/    one passing and one failing report
 
 ## How to run
 
@@ -89,6 +113,9 @@ Example reports: `reports/examples/pass_baseline.html` and `reports/examples/fai
     pytest -q                   # automated tests
     python benchmark.py         # performance (optional)
     python main.py              # JSON + HTML report in reports/
+    python sanity_fail_check.py # injected preprocessing bug (should print FAIL = bug caught)
+    python demo_regression.py   # weight-noise sweep; also writes models/resnet50_perturbed.onnx
+    ONNX_PATH=models/resnet50_perturbed.onnx python main.py   # failing report example
 
 ## Limitations
 
@@ -96,3 +123,6 @@ Example reports: `reports/examples/pass_baseline.html` and `reports/examples/fai
 - Tolerances were derived from observed errors on this machine.
 - One model (ResNet-50). The runner and config structure are intended to take other models, but that was not tested.
 - Memory measurements were taken but are not reported because they were dominated by one-time allocation.
+- The golden-file regression test currently covers only ort_cpu, and the golden file was generated with torch 2.15.0 on this machine.
+- Some tests record behaviour observed at these exact versions (for example, the CoreML provider rejecting an empty batch). After a version upgrade they may fail without any problem in the model, and should be reviewed rather than silently updated.
+- Backend tests skip when a provider or device is unavailable, so the test count differs on other machines.
