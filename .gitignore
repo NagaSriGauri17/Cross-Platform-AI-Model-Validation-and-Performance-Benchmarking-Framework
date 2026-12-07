@@ -1,0 +1,6 @@
+datasets/imagenette2-320*
+datasets/*.tgz
+datasets/dog.jpg
+models/
+.venv/
+__pycache__/

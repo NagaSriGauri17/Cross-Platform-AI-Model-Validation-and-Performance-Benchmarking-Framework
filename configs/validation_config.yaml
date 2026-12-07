@@ -1,0 +1,36 @@
+# Tolerances: measured max abs error on logits was ~1e-5 (10 images, Phase 3).
+# Set to 2e-4: observed worst case 7.9e-5 on 100 real images (~2.5x margin). Pass rule: max abs err <= atol.
+reference: torch_cpu
+data:
+  images_per_class: 10
+  batch_sizes: [1, 4, 8, 16]
+  random_seed: 0
+backends:
+  ort_cpu:
+    kind: ort
+    provider: CPUExecutionProvider
+    atol: 2.0e-4
+    rtol: 1.0e-3
+  ort_coreml_cpu:
+    kind: ort
+    provider: CoreMLExecutionProvider
+    options: {ModelFormat: MLProgram, MLComputeUnits: CPUOnly}
+    atol: 2.0e-4
+    rtol: 1.0e-3
+  ort_coreml_gpu:
+    kind: ort
+    provider: CoreMLExecutionProvider
+    options: {ModelFormat: MLProgram, MLComputeUnits: CPUAndGPU}
+    atol: 2.0e-4
+    rtol: 1.0e-3
+  ort_coreml_all:
+    kind: ort
+    provider: CoreMLExecutionProvider
+    options: {ModelFormat: MLProgram, MLComputeUnits: ALL}
+    atol: 2.0e-4
+    rtol: 1.0e-3
+  torch_mps:
+    kind: torch
+    device: mps
+    atol: 2.0e-4
+    rtol: 1.0e-3
