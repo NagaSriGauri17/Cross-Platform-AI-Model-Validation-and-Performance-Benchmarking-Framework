@@ -60,7 +60,24 @@ Apple M4, 10 logical cores, 17.2 GB RAM, macOS 27.2.1, Python 3.11.15, torch 2.1
 
 ## Regression detection
 
-<<FILL IN AFTER RUNNING demo_regression.py AND THE PYTEST STEP: the table of noise scale vs max error vs verdict, which tests failed, and the PASS/FAIL report screenshots in reports/examples/>>
+Two experiments check that the framework fails when it should.
+
+**1. Weight-noise sweep** (`demo_regression.py`). Gaussian noise with std = scale x std(conv1.weight) was added to the first convolution layer, the model re-exported, and its logits compared with the golden file (18 fixed inputs: 10 real images, 8 seeded random tensors; atol = 2e-4; one noise seed).
+
+| Noise scale | Max abs error | Mean abs error | Top-1 agreement | Verdict |
+|---|---|---|---|---|
+| 1e-6 | 3.71e-05 | 1.30e-06 | 1.00 | not detected |
+| 1e-5 | 2.72e-04 | 9.80e-06 | 1.00 | detected |
+| 1e-4 | 2.63e-03 | 9.77e-05 | 1.00 | detected |
+| 1e-3 | 2.87e-02 | 9.82e-04 | 1.00 | detected |
+| 1e-2 | 3.21e-01 | 1.07e-02 | 1.00 | detected |
+| 1e-1 | 4.33 | 1.22e-01 | 0.94 | detected |
+
+At this tolerance the check detected noise at scale 1e-5 but not 1e-6, where the error is the same size as the numerical noise between backends. Top-1 agreement stayed at 1.00 until scale 1e-1 even though logits were already off by 0.32 at 1e-2, so logit comparison is far more sensitive than top-1 agreement. The threshold depends on the chosen tolerance and was measured for one layer and one noise seed.
+
+**2. Pytest and report on the perturbed model** (scale 1e-2 export, `ONNX_PATH=models/resnet50_perturbed.onnx`): 69 failed, 76 passed. Failures: test_edge_cases 48 of 90, test_outputs 20 of 25, test_regression 1 of 1 (golden file). No torch_mps test failed, since that backend does not use the ONNX file. The generated report shows overall FAIL and 4 of 20 numerical checks passing (only the four torch_mps rows). The conversion, shape and backend-loading tests still pass because they do not check numerical values.
+
+Example reports: `reports/examples/pass_baseline.html` and `reports/examples/fail_perturbed_weights.html`.
 
 ## How to run
 

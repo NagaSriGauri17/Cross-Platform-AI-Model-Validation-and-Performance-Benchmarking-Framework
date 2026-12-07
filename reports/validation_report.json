@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:52:11",
+  "generated_at": "2026-12-07T11:31:24",
   "overall": "PASS",
   "environment": {
     "os": "macOS-27.2.1-arm64-arm-64bit",
@@ -19,7 +19,7 @@
       "CPUExecutionProvider"
     ],
     "mps_available": true,
-    "git_commit": "not a git repo"
+    "git_commit": "9f72118"
   },
   "model": {
     "weights": "torchvision ResNet50 IMAGENET1K_V2",

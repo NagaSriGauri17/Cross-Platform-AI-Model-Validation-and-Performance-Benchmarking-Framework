@@ -1,0 +1,1500 @@
+{
+  "generated_at": "2026-12-07T11:30:48",
+  "overall": "FAIL",
+  "environment": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "macos_version": "27.2.1",
+    "chip": "Apple M4",
+    "logical_cores": 10,
+    "ram_gb": 17.2,
+    "python": "3.11.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.4.6",
+    "ort_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "mps_available": true,
+    "git_commit": "9f72118"
+  },
+  "model": {
+    "weights": "torchvision ResNet50 IMAGENET1K_V2",
+    "onnx_file": "models/resnet50_perturbed.onnx",
+    "onnx_size_mb": 102.1,
+    "onnx_sha256_prefix": "ce8819dcce06c375"
+  },
+  "tests": {
+    "total": 145,
+    "passed": 76,
+    "failed": 69,
+    "skipped": 0,
+    "by_file": {
+      "test_backends.py": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_conversion.py": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "test_edge_cases.py": {
+        "passed": 42,
+        "failed": 48,
+        "skipped": 0
+      },
+      "test_outputs.py": {
+        "passed": 5,
+        "failed": 20,
+        "skipped": 0
+      },
+      "test_regression.py": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "test_shapes.py": {
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "failures": [
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-black]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.3188778758049011, 'mean_abs_err': 0.05111309885978699, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-white]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.31795603036880493, 'mean_abs_err': 0.06003231927752495, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-uniform_noise]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.030828475952148438, 'mean_abs_err': 0.0041405437514185905, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-gradient]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.5110418796539307, 'mean_abs_err': 0.04826122149825096, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-checkerboard]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.24029111862182617, 'mean_abs_err': 0.018442368134856224, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-heavy_blur]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.08907008171081543, 'mean_abs_err': 0.011025293730199337, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-very_dark]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.5002507567405701, 'mean_abs_err': 0.09506883472204208, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-extreme_contrast]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.021158695220947266, 'mean_abs_err': 0.0027665814850479364, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-grayscale_mode_L]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.05446518957614899, 'mean_abs_err': 0.008658398874104023, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-rgba_with_alpha]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.02727055549621582, 'mean_abs_err': 0.0032185441814363003, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-tiny_8x8]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.12146687507629395, 'mean_abs_err': 0.011714975349605083, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_cpu-large_4000x3000]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.05477088689804077, 'mean_abs_err': 0.01055420283228159, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-black]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.31887102127075195, 'mean_abs_err': 0.05111447349190712, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-white]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.31797629594802856, 'mean_abs_err': 0.06003314256668091, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-uniform_noise]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.030827760696411133, 'mean_abs_err': 0.0041403151117265224, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-gradient]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.5110330581665039, 'mean_abs_err': 0.04826079681515694, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-checkerboard]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.24028658866882324, 'mean_abs_err': 0.018442092463374138, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-heavy_blur]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.08906185626983643, 'mean_abs_err': 0.011027410626411438, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-very_dark]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.5002413988113403, 'mean_abs_err': 0.09506907314062119, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-extreme_contrast]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.021163344383239746, 'mean_abs_err': 0.002766749821603298, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-grayscale_mode_L]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.05446504056453705, 'mean_abs_err': 0.00865823682397604, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-rgba_with_alpha]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.027274608612060547, 'mean_abs_err': 0.0032188177574425936, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-tiny_8x8]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.1214606761932373, 'mean_abs_err': 0.01171437930315733, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_cpu-large_4000x3000]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.05476570129394531, 'mean_abs_err': 0.010553117841482162, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-black]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.3188774585723877, 'mean_abs_err': 0.05111440643668175, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-white]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.31796181201934814, 'mean_abs_err': 0.06003233417868614, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-uniform_noise]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.03082728385925293, 'mean_abs_err': 0.004140622913837433, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-gradient]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.5110399723052979, 'mean_abs_err': 0.0482608862221241, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-checkerboard]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.2402799129486084, 'mean_abs_err': 0.018441807478666306, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-heavy_blur]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.08906900882720947, 'mean_abs_err': 0.011024926789104939, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-very_dark]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.5002442598342896, 'mean_abs_err': 0.09506949037313461, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-extreme_contrast]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.021159887313842773, 'mean_abs_err': 0.00276659382507205, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-grayscale_mode_L]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.05446498095989227, 'mean_abs_err': 0.008658269420266151, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-rgba_with_alpha]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.02727198600769043, 'mean_abs_err': 0.0032186699099838734, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-tiny_8x8]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.12146484851837158, 'mean_abs_err': 0.011715004220604897, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_gpu-large_4000x3000]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.05476975440979004, 'mean_abs_err': 0.010554053820669651, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-black]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.3188774585723877, 'mean_abs_err': 0.05111440643668175, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-white]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.31796181201934814, 'mean_abs_err': 0.06003233417868614, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-uniform_noise]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.03082728385925293, 'mean_abs_err': 0.004140622913837433, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-gradient]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.5110399723052979, 'mean_abs_err': 0.0482608862221241, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-checkerboard]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.2402799129486084, 'mean_abs_err': 0.018441807478666306, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-heavy_blur]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.08906900882720947, 'mean_abs_err': 0.011024926789104939, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-very_dark]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.5002442598342896, 'mean_abs_err': 0.09506949037313461, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-extreme_contrast]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.021159887313842773, 'mean_abs_err': 0.00276659382507205, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-grayscale_mode_L]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.05446498095989227, 'mean_abs_err': 0.008658269420266151, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-rgba_with_alpha]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.02727198600769043, 'mean_abs_err': 0.0032186699099838734, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-tiny_8x8]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.12146484851837158, 'mean_abs_err': 0.011715004220604897, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_edge_cases.py",
+        "name": "test_synthetic_image_matches_reference[ort_coreml_all-large_4000x3000]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.05476975440979004, 'mean_abs_err': 0.010554053820669651, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_cpu-1]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.12625336647033691, 'mean_abs_err': 0.01386979129165411, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_cpu-4]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.32092422246932983, 'mean_abs_err': 0.01719694584608078, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_cpu-8]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.32092422246932983, 'mean_abs_err': 0.015040326863527298, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_cpu-16]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.320936918258667, 'mean_abs_err': 0.015428842976689339, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_cpu-1]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.12625348567962646, 'mean_abs_err': 0.013869736343622208, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_cpu-4]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.3209165334701538, 'mean_abs_err': 0.01719699054956436, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_cpu-8]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.32091617584228516, 'mean_abs_err': 0.01504033524543047, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_cpu-16]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.32092857360839844, 'mean_abs_err': 0.015428931452333927, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_gpu-1]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.12625360488891602, 'mean_abs_err': 0.01386982761323452, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_gpu-4]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.32092583179473877, 'mean_abs_err': 0.017197005450725555, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_gpu-8]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.32092583179473877, 'mean_abs_err': 0.01504039578139782, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_gpu-16]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.3209385275840759, 'mean_abs_err': 0.015428916551172733, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_all-1]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.12625360488891602, 'mean_abs_err': 0.01386982761323452, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_all-4]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.32092583179473877, 'mean_abs_err': 0.017197005450725555, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_all-8]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.32092583179473877, 'mean_abs_err': 0.01504039578139782, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_real_images_match_reference[ort_coreml_all-16]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.3209385275840759, 'mean_abs_err': 0.015428916551172733, ...} assert False"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_random_tensors_match_reference[ort_cpu]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.021197915077209473, 'mean_abs_err': 0.0020848833955824375, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_random_tensors_match_reference[ort_coreml_cpu]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.021198511123657227, 'mean_abs_err': 0.002084850100800395, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_random_tensors_match_reference[ort_coreml_gpu]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.021198391914367676, 'mean_abs_err': 0.002084873616695404, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_outputs.py",
+        "name": "test_random_tensors_match_reference[ort_coreml_all]",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.021198391914367676, 'mean_abs_err': 0.002084873616695404, ...} assert (True and True and False)"
+      },
+      {
+        "file": "test_regression.py",
+        "name": "test_onnx_cpu_matches_golden",
+        "outcome": "failed",
+        "message": "AssertionError: {'shape_match': True, 'finite': True, 'max_abs_err': 0.320936918258667, 'mean_abs_err': 0.01068902388215065, ...} assert (True and True and False)"
+      }
+    ]
+  },
+  "validation": {
+    "note": "40 real Imagenette validation images (4 per class), logits compared. Pass = shape OK, finite, max abs error <= atol, top-1 agreement 1.0.",
+    "rows": [
+      {
+        "backend": "ort_cpu",
+        "batch_size": 1,
+        "atol": 0.0002,
+        "max_abs_err": 0.3209241032600403,
+        "mean_abs_err": 0.013778776861727238,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_cpu",
+        "batch_size": 1,
+        "atol": 0.0002,
+        "max_abs_err": 0.3209167718887329,
+        "mean_abs_err": 0.013778815977275372,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_gpu",
+        "batch_size": 1,
+        "atol": 0.0002,
+        "max_abs_err": 0.3209260106086731,
+        "mean_abs_err": 0.013778827153146267,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_all",
+        "batch_size": 1,
+        "atol": 0.0002,
+        "max_abs_err": 0.3209260106086731,
+        "mean_abs_err": 0.013778827153146267,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "torch_mps",
+        "batch_size": 1,
+        "atol": 0.0002,
+        "max_abs_err": 9.775161743164062e-06,
+        "mean_abs_err": 3.7618752912749187e-07,
+        "top1_agreement": 1.0,
+        "top5_overlap": 1.0,
+        "status": "PASS"
+      },
+      {
+        "backend": "ort_cpu",
+        "batch_size": 4,
+        "atol": 0.0002,
+        "max_abs_err": 0.32092422246932983,
+        "mean_abs_err": 0.013778774999082088,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_cpu",
+        "batch_size": 4,
+        "atol": 0.0002,
+        "max_abs_err": 0.3209165334701538,
+        "mean_abs_err": 0.013778815045952797,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_gpu",
+        "batch_size": 4,
+        "atol": 0.0002,
+        "max_abs_err": 0.32092583179473877,
+        "mean_abs_err": 0.01377882994711399,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_all",
+        "batch_size": 4,
+        "atol": 0.0002,
+        "max_abs_err": 0.32092583179473877,
+        "mean_abs_err": 0.01377882994711399,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "torch_mps",
+        "batch_size": 4,
+        "atol": 0.0002,
+        "max_abs_err": 9.417533874511719e-06,
+        "mean_abs_err": 3.943076478662988e-07,
+        "top1_agreement": 1.0,
+        "top5_overlap": 1.0,
+        "status": "PASS"
+      },
+      {
+        "backend": "ort_cpu",
+        "batch_size": 8,
+        "atol": 0.0002,
+        "max_abs_err": 0.32092422246932983,
+        "mean_abs_err": 0.013778774999082088,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_cpu",
+        "batch_size": 8,
+        "atol": 0.0002,
+        "max_abs_err": 0.32091617584228516,
+        "mean_abs_err": 0.013778815045952797,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_gpu",
+        "batch_size": 8,
+        "atol": 0.0002,
+        "max_abs_err": 0.32092583179473877,
+        "mean_abs_err": 0.01377882994711399,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_all",
+        "batch_size": 8,
+        "atol": 0.0002,
+        "max_abs_err": 0.32092583179473877,
+        "mean_abs_err": 0.01377882994711399,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "torch_mps",
+        "batch_size": 8,
+        "atol": 0.0002,
+        "max_abs_err": 9.417533874511719e-06,
+        "mean_abs_err": 3.943076478662988e-07,
+        "top1_agreement": 1.0,
+        "top5_overlap": 1.0,
+        "status": "PASS"
+      },
+      {
+        "backend": "ort_cpu",
+        "batch_size": 16,
+        "atol": 0.0002,
+        "max_abs_err": 0.320936918258667,
+        "mean_abs_err": 0.013778784312307835,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_cpu",
+        "batch_size": 16,
+        "atol": 0.0002,
+        "max_abs_err": 0.32092857360839844,
+        "mean_abs_err": 0.013778815045952797,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_gpu",
+        "batch_size": 16,
+        "atol": 0.0002,
+        "max_abs_err": 0.3209385275840759,
+        "mean_abs_err": 0.013778839260339737,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "ort_coreml_all",
+        "batch_size": 16,
+        "atol": 0.0002,
+        "max_abs_err": 0.3209385275840759,
+        "mean_abs_err": 0.013778839260339737,
+        "top1_agreement": 0.975,
+        "top5_overlap": 0.97,
+        "status": "FAIL"
+      },
+      {
+        "backend": "torch_mps",
+        "batch_size": 16,
+        "atol": 0.0002,
+        "max_abs_err": 1.4781951904296875e-05,
+        "mean_abs_err": 7.232629855025152e-07,
+        "top1_agreement": 1.0,
+        "top5_overlap": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "passed": 4,
+    "total": 20,
+    "load_failures": []
+  },
+  "benchmark": {
+    "environment": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "python": "3.11.15",
+      "torch": "2.15.0",
+      "onnxruntime": "1.32.0",
+      "ram_gb": 17.2,
+      "warmup": 10,
+      "iters": 50,
+      "repeats": 3,
+      "timing": "end-to-end per call incl. host<->device copies"
+    },
+    "results": [
+      {
+        "backend": "torch_cpu",
+        "batch_size": 1,
+        "mean_ms": 13.437150759273209,
+        "p95_ms": 13.931085764488671,
+        "throughput_median": 74.42053884153103,
+        "throughput_min": 73.99843133803743,
+        "throughput_max": 75.49134055940765,
+        "rss_delta_mb": 4.718591999999944,
+        "repeats": [
+          {
+            "mean_ms": 13.51379998086486,
+            "p50_ms": 13.455146006890573,
+            "p95_ms": 13.931085764488671,
+            "std_ms": 0.25769611565743916,
+            "throughput_img_s": 73.99843133803743
+          },
+          {
+            "mean_ms": 13.437150759273209,
+            "p50_ms": 13.386499995249324,
+            "p95_ms": 13.977528648683801,
+            "std_ms": 0.2536459077544155,
+            "throughput_img_s": 74.42053884153103
+          },
+          {
+            "mean_ms": 13.246552420314401,
+            "p50_ms": 13.244520509033464,
+            "p95_ms": 13.359179337567184,
+            "std_ms": 0.06911305212961424,
+            "throughput_img_s": 75.49134055940765
+          }
+        ]
+      },
+      {
+        "backend": "ort_cpu",
+        "batch_size": 1,
+        "mean_ms": 16.115907540661283,
+        "p95_ms": 16.503964240837377,
+        "throughput_median": 62.05049250108611,
+        "throughput_min": 61.03911514371316,
+        "throughput_max": 62.22708584554157,
+        "rss_delta_mb": 1.2124160000000757,
+        "repeats": [
+          {
+            "mean_ms": 16.115907540661283,
+            "p50_ms": 16.09743750304915,
+            "p95_ms": 16.35373954777606,
+            "std_ms": 0.1694531750477623,
+            "throughput_img_s": 62.05049250108611
+          },
+          {
+            "mean_ms": 16.070172440377064,
+            "p50_ms": 16.013062500860542,
+            "p95_ms": 16.503964240837377,
+            "std_ms": 0.22918087517260616,
+            "throughput_img_s": 62.22708584554157
+          },
+          {
+            "mean_ms": 16.382937361486256,
+            "p50_ms": 16.39287501166109,
+            "p95_ms": 16.54786250728648,
+            "std_ms": 0.13496858186471727,
+            "throughput_img_s": 61.03911514371316
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_cpu",
+        "batch_size": 1,
+        "mean_ms": 10.506289299810305,
+        "p95_ms": 10.576931403193157,
+        "throughput_median": 95.18108358372116,
+        "throughput_min": 93.80445810653164,
+        "throughput_max": 95.2991177327105,
+        "rss_delta_mb": 11.927551999999878,
+        "repeats": [
+          {
+            "mean_ms": 10.660474141477607,
+            "p50_ms": 10.53614600095898,
+            "p95_ms": 11.198941284965258,
+            "std_ms": 0.23668246195986312,
+            "throughput_img_s": 93.80445810653164
+          },
+          {
+            "mean_ms": 10.493276577908546,
+            "p50_ms": 10.49741699534934,
+            "p95_ms": 10.545504200854339,
+            "std_ms": 0.038208623970427076,
+            "throughput_img_s": 95.2991177327105
+          },
+          {
+            "mean_ms": 10.506289299810305,
+            "p50_ms": 10.508374994969927,
+            "p95_ms": 10.576931403193157,
+            "std_ms": 0.06206118389289183,
+            "throughput_img_s": 95.18108358372116
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_gpu",
+        "batch_size": 1,
+        "mean_ms": 5.686959940940142,
+        "p95_ms": 5.783035614877008,
+        "throughput_median": 175.84087287147034,
+        "throughput_min": 175.47274596813415,
+        "throughput_max": 175.8798878328715,
+        "rss_delta_mb": 9.781248000000005,
+        "repeats": [
+          {
+            "mean_ms": 5.686959940940142,
+            "p50_ms": 5.708833487005904,
+            "p95_ms": 5.775721051031724,
+            "std_ms": 0.06872713581159533,
+            "throughput_img_s": 175.84087287147034
+          },
+          {
+            "mean_ms": 5.698890699422918,
+            "p50_ms": 5.726417002733797,
+            "p95_ms": 5.783035614877008,
+            "std_ms": 0.08562148280469702,
+            "throughput_img_s": 175.47274596813415
+          },
+          {
+            "mean_ms": 5.685698417946696,
+            "p50_ms": 5.705916497390717,
+            "p95_ms": 5.805208686797414,
+            "std_ms": 0.08837441346531355,
+            "throughput_img_s": 175.8798878328715
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_all",
+        "batch_size": 1,
+        "mean_ms": 5.787009201594628,
+        "p95_ms": 5.855114098812919,
+        "throughput_median": 172.80083116585453,
+        "throughput_min": 172.68928075053034,
+        "throughput_max": 173.30261624164993,
+        "rss_delta_mb": 1.5728639999999814,
+        "repeats": [
+          {
+            "mean_ms": 5.770253338851035,
+            "p50_ms": 5.790895986137912,
+            "p95_ms": 5.8437579980818555,
+            "std_ms": 0.06449659587216469,
+            "throughput_img_s": 173.30261624164993
+          },
+          {
+            "mean_ms": 5.790747379651293,
+            "p50_ms": 5.811208000523038,
+            "p95_ms": 5.855701751715969,
+            "std_ms": 0.0632353334506138,
+            "throughput_img_s": 172.68928075053034
+          },
+          {
+            "mean_ms": 5.787009201594628,
+            "p50_ms": 5.7974789961008355,
+            "p95_ms": 5.855114098812919,
+            "std_ms": 0.06784359865089964,
+            "throughput_img_s": 172.80083116585453
+          }
+        ]
+      },
+      {
+        "backend": "torch_mps",
+        "batch_size": 1,
+        "mean_ms": 13.66405840148218,
+        "p95_ms": 13.935787341324612,
+        "throughput_median": 73.18469890991736,
+        "throughput_min": 72.98611289614426,
+        "throughput_max": 73.39479157853724,
+        "rss_delta_mb": 167.06764799999996,
+        "repeats": [
+          {
+            "mean_ms": 13.701236582128331,
+            "p50_ms": 13.687208003830165,
+            "p95_ms": 13.935787341324612,
+            "std_ms": 0.13279589056758853,
+            "throughput_img_s": 72.98611289614426
+          },
+          {
+            "mean_ms": 13.624945019837469,
+            "p50_ms": 13.628312502987683,
+            "p95_ms": 13.74209186178632,
+            "std_ms": 0.10788468330626594,
+            "throughput_img_s": 73.39479157853724
+          },
+          {
+            "mean_ms": 13.66405840148218,
+            "p50_ms": 13.64993749302812,
+            "p95_ms": 13.939042000856716,
+            "std_ms": 0.15124184860540466,
+            "throughput_img_s": 73.18469890991736
+          }
+        ]
+      },
+      {
+        "backend": "torch_cpu",
+        "batch_size": 4,
+        "mean_ms": 56.936740740784444,
+        "p95_ms": 57.40239010337973,
+        "throughput_median": 70.25340663967359,
+        "throughput_min": 68.82355570043761,
+        "throughput_max": 70.31366873133753,
+        "rss_delta_mb": 94.53568000000018,
+        "repeats": [
+          {
+            "mean_ms": 58.11963591957465,
+            "p50_ms": 57.616332996985875,
+            "p95_ms": 59.99838344141608,
+            "std_ms": 1.1340424012278099,
+            "throughput_img_s": 68.82355570043761
+          },
+          {
+            "mean_ms": 56.936740740784444,
+            "p50_ms": 56.9071665086085,
+            "p95_ms": 57.40239010337973,
+            "std_ms": 0.2580421212089659,
+            "throughput_img_s": 70.25340663967359
+          },
+          {
+            "mean_ms": 56.887943299952894,
+            "p50_ms": 56.882458011386916,
+            "p95_ms": 57.14519009197829,
+            "std_ms": 0.159593057435984,
+            "throughput_img_s": 70.31366873133753
+          }
+        ]
+      },
+      {
+        "backend": "ort_cpu",
+        "batch_size": 4,
+        "mean_ms": 101.66295083938166,
+        "p95_ms": 104.89157499978319,
+        "throughput_median": 39.34570034583829,
+        "throughput_min": 38.87826265519964,
+        "throughput_max": 40.187380034303516,
+        "rss_delta_mb": 28.934143999999833,
+        "repeats": [
+          {
+            "mean_ms": 99.53373413707595,
+            "p50_ms": 99.44243749487214,
+            "p95_ms": 102.5166829887894,
+            "std_ms": 1.799238713136481,
+            "throughput_img_s": 40.187380034303516
+          },
+          {
+            "mean_ms": 101.66295083938166,
+            "p50_ms": 101.64412499580067,
+            "p95_ms": 104.89157499978319,
+            "std_ms": 2.118622462726852,
+            "throughput_img_s": 39.34570034583829
+          },
+          {
+            "mean_ms": 102.88525584270246,
+            "p50_ms": 102.9942290042527,
+            "p95_ms": 104.9370065520634,
+            "std_ms": 1.4196616107261604,
+            "throughput_img_s": 38.87826265519964
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_cpu",
+        "batch_size": 4,
+        "mean_ms": 39.24151748185977,
+        "p95_ms": 39.39000246318756,
+        "throughput_median": 101.93285725632515,
+        "throughput_min": 101.25863234772704,
+        "throughput_max": 101.98623516063098,
+        "rss_delta_mb": 0.22937600000000202,
+        "repeats": [
+          {
+            "mean_ms": 39.502804919029586,
+            "p50_ms": 39.33433350175619,
+            "p95_ms": 40.45150800375268,
+            "std_ms": 0.4862745829545943,
+            "throughput_img_s": 101.25863234772704
+          },
+          {
+            "mean_ms": 39.24151748185977,
+            "p50_ms": 39.27260448108427,
+            "p95_ms": 39.39000246318756,
+            "std_ms": 0.1168429306889187,
+            "throughput_img_s": 101.93285725632515
+          },
+          {
+            "mean_ms": 39.22097912232857,
+            "p50_ms": 39.21243699733168,
+            "p95_ms": 39.36890013719676,
+            "std_ms": 0.11021183936288635,
+            "throughput_img_s": 101.98623516063098
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_gpu",
+        "batch_size": 4,
+        "mean_ms": 18.339080802397802,
+        "p95_ms": 18.417906103422865,
+        "throughput_median": 218.11343998642545,
+        "throughput_min": 218.04302307434173,
+        "throughput_max": 218.6538136089083,
+        "rss_delta_mb": 4.014080000000149,
+        "repeats": [
+          {
+            "mean_ms": 18.293758219806477,
+            "p50_ms": 18.28320800268557,
+            "p95_ms": 18.400668588583358,
+            "std_ms": 0.06382942893385872,
+            "throughput_img_s": 218.6538136089083
+          },
+          {
+            "mean_ms": 18.339080802397802,
+            "p50_ms": 18.34333350416273,
+            "p95_ms": 18.417906103422865,
+            "std_ms": 0.04945715930166958,
+            "throughput_img_s": 218.11343998642545
+          },
+          {
+            "mean_ms": 18.345003401627764,
+            "p50_ms": 18.337521512876265,
+            "p95_ms": 18.4668901070836,
+            "std_ms": 0.06771982987082663,
+            "throughput_img_s": 218.04302307434173
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_all",
+        "batch_size": 4,
+        "mean_ms": 18.360303241061047,
+        "p95_ms": 18.451014808670152,
+        "throughput_median": 217.8613254629905,
+        "throughput_min": 217.65782729308086,
+        "throughput_max": 218.77603416645965,
+        "rss_delta_mb": 1.4417919999998503,
+        "repeats": [
+          {
+            "mean_ms": 18.28353830089327,
+            "p50_ms": 18.271353997988626,
+            "p95_ms": 18.42455815640278,
+            "std_ms": 0.06608635802370559,
+            "throughput_img_s": 218.77603416645965
+          },
+          {
+            "mean_ms": 18.360303241061047,
+            "p50_ms": 18.361479000304826,
+            "p95_ms": 18.451014808670152,
+            "std_ms": 0.05846865474836988,
+            "throughput_img_s": 217.8613254629905
+          },
+          {
+            "mean_ms": 18.37746912089642,
+            "p50_ms": 18.364375006058253,
+            "p95_ms": 18.518162341206335,
+            "std_ms": 0.06615872515417975,
+            "throughput_img_s": 217.65782729308086
+          }
+        ]
+      },
+      {
+        "backend": "torch_mps",
+        "batch_size": 4,
+        "mean_ms": 32.18016583879944,
+        "p95_ms": 32.280131240258925,
+        "throughput_median": 124.30016737754731,
+        "throughput_min": 124.13752236696972,
+        "throughput_max": 124.44100734702636,
+        "rss_delta_mb": 30.867456000000175,
+        "repeats": [
+          {
+            "mean_ms": 32.222328299540095,
+            "p50_ms": 32.216270483331755,
+            "p95_ms": 32.33013505960116,
+            "std_ms": 0.07572221933840109,
+            "throughput_img_s": 124.13752236696972
+          },
+          {
+            "mean_ms": 32.18016583879944,
+            "p50_ms": 32.17539549223147,
+            "p95_ms": 32.272797951009125,
+            "std_ms": 0.050457648008506086,
+            "throughput_img_s": 124.30016737754731
+          },
+          {
+            "mean_ms": 32.14374493807554,
+            "p50_ms": 32.163000505534,
+            "p95_ms": 32.280131240258925,
+            "std_ms": 0.09877530470429614,
+            "throughput_img_s": 124.44100734702636
+          }
+        ]
+      },
+      {
+        "backend": "torch_cpu",
+        "batch_size": 8,
+        "mean_ms": 110.27963000000454,
+        "p95_ms": 110.84554983535782,
+        "throughput_median": 72.54286217681063,
+        "throughput_min": 72.36695167476815,
+        "throughput_max": 72.57022532398899,
+        "rss_delta_mb": 191.18489599999998,
+        "repeats": [
+          {
+            "mean_ms": 110.23804823926184,
+            "p50_ms": 110.16137499245815,
+            "p95_ms": 110.84554983535782,
+            "std_ms": 0.2992886756328876,
+            "throughput_img_s": 72.57022532398899
+          },
+          {
+            "mean_ms": 110.27963000000454,
+            "p50_ms": 110.24356250709388,
+            "p95_ms": 110.69817309326027,
+            "std_ms": 0.2972645684618868,
+            "throughput_img_s": 72.54286217681063
+          },
+          {
+            "mean_ms": 110.54769912036136,
+            "p50_ms": 110.47612498805393,
+            "p95_ms": 111.58522065961733,
+            "std_ms": 0.4589592022411594,
+            "throughput_img_s": 72.36695167476815
+          }
+        ]
+      },
+      {
+        "backend": "ort_cpu",
+        "batch_size": 8,
+        "mean_ms": 187.74400498252362,
+        "p95_ms": 192.35582309629535,
+        "throughput_median": 42.61121414100381,
+        "throughput_min": 42.57374258276072,
+        "throughput_max": 43.44669413068958,
+        "rss_delta_mb": 57.753600000000006,
+        "repeats": [
+          {
+            "mean_ms": 184.1336875007255,
+            "p50_ms": 183.89835451671388,
+            "p95_ms": 188.69178314052988,
+            "std_ms": 3.1832027265040788,
+            "throughput_img_s": 43.44669413068958
+          },
+          {
+            "mean_ms": 187.74400498252362,
+            "p50_ms": 186.3054999994347,
+            "p95_ms": 199.6662604564335,
+            "std_ms": 5.952857020894961,
+            "throughput_img_s": 42.61121414100381
+          },
+          {
+            "mean_ms": 187.9092490975745,
+            "p50_ms": 187.5466250057798,
+            "p95_ms": 192.35582309629535,
+            "std_ms": 3.13222877166024,
+            "throughput_img_s": 42.57374258276072
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_cpu",
+        "batch_size": 8,
+        "mean_ms": 80.77532921801321,
+        "p95_ms": 83.88702688971534,
+        "throughput_median": 99.04014106099079,
+        "throughput_min": 98.12617933758105,
+        "throughput_max": 99.32543138299287,
+        "rss_delta_mb": 0.1146880000001147,
+        "repeats": [
+          {
+            "mean_ms": 81.52768256142735,
+            "p50_ms": 80.79554200230632,
+            "p95_ms": 85.2918857592158,
+            "std_ms": 1.842017430391443,
+            "throughput_img_s": 98.12617933758105
+          },
+          {
+            "mean_ms": 80.77532921801321,
+            "p50_ms": 80.27281251270324,
+            "p95_ms": 83.88702688971534,
+            "std_ms": 1.5681692956058662,
+            "throughput_img_s": 99.04014106099079
+          },
+          {
+            "mean_ms": 80.54331995954271,
+            "p50_ms": 80.26481200067792,
+            "p95_ms": 83.22333491087193,
+            "std_ms": 1.3989871950089294,
+            "throughput_img_s": 99.32543138299287
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_gpu",
+        "batch_size": 8,
+        "mean_ms": 35.928624059888534,
+        "p95_ms": 36.07837878953433,
+        "throughput_median": 222.66368972730487,
+        "throughput_min": 222.23092108826475,
+        "throughput_max": 223.5550498500489,
+        "rss_delta_mb": 2.2282239999999547,
+        "repeats": [
+          {
+            "mean_ms": 35.785369220538996,
+            "p50_ms": 35.76702099235263,
+            "p95_ms": 35.99440609687008,
+            "std_ms": 0.12644451007307178,
+            "throughput_img_s": 223.5550498500489
+          },
+          {
+            "mean_ms": 35.928624059888534,
+            "p50_ms": 35.921187489293516,
+            "p95_ms": 36.07837878953433,
+            "std_ms": 0.08796287137338589,
+            "throughput_img_s": 222.66368972730487
+          },
+          {
+            "mean_ms": 35.99859083886258,
+            "p50_ms": 35.995583501062356,
+            "p95_ms": 36.23200189322233,
+            "std_ms": 0.12110631246235935,
+            "throughput_img_s": 222.23092108826475
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_all",
+        "batch_size": 8,
+        "mean_ms": 36.671158380340785,
+        "p95_ms": 37.125818607455585,
+        "throughput_median": 218.15509390313557,
+        "throughput_min": 217.09413751140542,
+        "throughput_max": 220.07224864123677,
+        "rss_delta_mb": -0.03276800000003277,
+        "repeats": [
+          {
+            "mean_ms": 36.3516983599402,
+            "p50_ms": 36.33708351117093,
+            "p95_ms": 36.95201060618274,
+            "std_ms": 0.3106215740502521,
+            "throughput_img_s": 220.07224864123677
+          },
+          {
+            "mean_ms": 36.671158380340785,
+            "p50_ms": 36.63745849917177,
+            "p95_ms": 37.125818607455585,
+            "std_ms": 0.2827775350636383,
+            "throughput_img_s": 218.15509390313557
+          },
+          {
+            "mean_ms": 36.85037326067686,
+            "p50_ms": 36.85883300204296,
+            "p95_ms": 37.27416074980283,
+            "std_ms": 0.26686857134690356,
+            "throughput_img_s": 217.09413751140542
+          }
+        ]
+      },
+      {
+        "backend": "torch_mps",
+        "batch_size": 8,
+        "mean_ms": 58.741680060047656,
+        "p95_ms": 58.96118125092471,
+        "throughput_median": 136.18949937799087,
+        "throughput_min": 136.06793817374108,
+        "throughput_max": 136.2272833049638,
+        "rss_delta_mb": 29.835263999999825,
+        "repeats": [
+          {
+            "mean_ms": 58.7941590603441,
+            "p50_ms": 58.76099949819036,
+            "p95_ms": 59.060060046613216,
+            "std_ms": 0.18762984040513309,
+            "throughput_img_s": 136.06793817374108
+          },
+          {
+            "mean_ms": 58.741680060047656,
+            "p50_ms": 58.727833500597626,
+            "p95_ms": 58.87232864915859,
+            "std_ms": 0.0752872720546205,
+            "throughput_img_s": 136.18949937799087
+          },
+          {
+            "mean_ms": 58.7253874988528,
+            "p50_ms": 58.72862548858393,
+            "p95_ms": 58.96118125092471,
+            "std_ms": 0.14168668103118692,
+            "throughput_img_s": 136.2272833049638
+          }
+        ]
+      },
+      {
+        "backend": "torch_cpu",
+        "batch_size": 16,
+        "mean_ms": 1415.0514682213543,
+        "p95_ms": 1450.8166810875991,
+        "throughput_median": 11.307009221446316,
+        "throughput_min": 11.063930286561114,
+        "throughput_max": 11.436894996523325,
+        "rss_delta_mb": 499.5481600000003,
+        "repeats": [
+          {
+            "mean_ms": 1398.9811049995478,
+            "p50_ms": 1383.8771249866113,
+            "p95_ms": 1450.8166810875991,
+            "std_ms": 30.582796002121206,
+            "throughput_img_s": 11.436894996523325
+          },
+          {
+            "mean_ms": 1415.0514682213543,
+            "p50_ms": 1413.5421245009638,
+            "p95_ms": 1424.3525167170446,
+            "std_ms": 4.118993589908259,
+            "throughput_img_s": 11.307009221446316
+          },
+          {
+            "mean_ms": 1446.1407100001816,
+            "p50_ms": 1445.9446244873106,
+            "p95_ms": 1467.4458126493846,
+            "std_ms": 13.3893569757993,
+            "throughput_img_s": 11.063930286561114
+          }
+        ]
+      },
+      {
+        "backend": "ort_cpu",
+        "batch_size": 16,
+        "mean_ms": 410.7936732203234,
+        "p95_ms": 427.41885899740737,
+        "throughput_median": 38.94899323685208,
+        "throughput_min": 38.94132104910051,
+        "throughput_max": 39.08762519925506,
+        "rss_delta_mb": 0.0,
+        "repeats": [
+          {
+            "mean_ms": 409.3367125384975,
+            "p50_ms": 407.8280419926159,
+            "p95_ms": 423.9765501595684,
+            "std_ms": 6.3048224700056075,
+            "throughput_img_s": 39.08762519925506
+          },
+          {
+            "mean_ms": 410.7936732203234,
+            "p50_ms": 407.9648335027741,
+            "p95_ms": 427.41885899740737,
+            "std_ms": 7.519597322430096,
+            "throughput_img_s": 38.94899323685208
+          },
+          {
+            "mean_ms": 410.87460745940916,
+            "p50_ms": 407.612707989756,
+            "p95_ms": 431.05716655554716,
+            "std_ms": 9.172569058901965,
+            "throughput_img_s": 38.94132104910051
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_cpu",
+        "batch_size": 16,
+        "mean_ms": 172.1094674791675,
+        "p95_ms": 176.06995348323835,
+        "throughput_median": 92.96408985715254,
+        "throughput_min": 92.58740821368664,
+        "throughput_max": 93.25311847217002,
+        "rss_delta_mb": 0.11468799999965995,
+        "repeats": [
+          {
+            "mean_ms": 172.80967583705205,
+            "p50_ms": 172.66112500510644,
+            "p95_ms": 178.47345204645535,
+            "std_ms": 3.154553427349139,
+            "throughput_img_s": 92.58740821368664
+          },
+          {
+            "mean_ms": 172.1094674791675,
+            "p50_ms": 171.93735399632715,
+            "p95_ms": 176.06995348323835,
+            "std_ms": 2.5382243418349897,
+            "throughput_img_s": 92.96408985715254
+          },
+          {
+            "mean_ms": 171.5760315809166,
+            "p50_ms": 171.3330624916125,
+            "p95_ms": 175.69020029040985,
+            "std_ms": 2.3434091262066317,
+            "throughput_img_s": 93.25311847217002
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_gpu",
+        "batch_size": 16,
+        "mean_ms": 80.31960842083208,
+        "p95_ms": 81.28712935576914,
+        "throughput_median": 199.20415841880728,
+        "throughput_min": 197.9281949838809,
+        "throughput_max": 200.27527204806648,
+        "rss_delta_mb": 2.1135360000002947,
+        "repeats": [
+          {
+            "mean_ms": 80.83739661902655,
+            "p50_ms": 80.03077100147493,
+            "p95_ms": 84.22781250701519,
+            "std_ms": 1.897737637714823,
+            "throughput_img_s": 197.9281949838809
+          },
+          {
+            "mean_ms": 79.89004252187442,
+            "p50_ms": 79.87704199331347,
+            "p95_ms": 80.53854811005294,
+            "std_ms": 0.36335382905984576,
+            "throughput_img_s": 200.27527204806648
+          },
+          {
+            "mean_ms": 80.31960842083208,
+            "p50_ms": 80.0882079929579,
+            "p95_ms": 81.28712935576914,
+            "std_ms": 1.1084530359427192,
+            "throughput_img_s": 199.20415841880728
+          }
+        ]
+      },
+      {
+        "backend": "ort_coreml_all",
+        "batch_size": 16,
+        "mean_ms": 80.37775249802507,
+        "p95_ms": 81.81677949178265,
+        "throughput_median": 199.06005707727556,
+        "throughput_min": 197.52769400337084,
+        "throughput_max": 199.21147352517957,
+        "rss_delta_mb": 0.04915199999959441,
+        "repeats": [
+          {
+            "mean_ms": 80.37775249802507,
+            "p50_ms": 80.24304200080223,
+            "p95_ms": 81.81677949178265,
+            "std_ms": 0.8317206682432603,
+            "throughput_img_s": 199.06005707727556
+          },
+          {
+            "mean_ms": 80.31665906019043,
+            "p50_ms": 80.29433350020554,
+            "p95_ms": 80.89964345417684,
+            "std_ms": 0.36135406116340507,
+            "throughput_img_s": 199.21147352517957
+          },
+          {
+            "mean_ms": 81.00129999860656,
+            "p50_ms": 80.85135449073277,
+            "p95_ms": 82.28428545844508,
+            "std_ms": 0.6879347857985916,
+            "throughput_img_s": 197.52769400337084
+          }
+        ]
+      },
+      {
+        "backend": "torch_mps",
+        "batch_size": 16,
+        "mean_ms": 123.52507584029809,
+        "p95_ms": 125.01805174251786,
+        "throughput_median": 129.52835601320274,
+        "throughput_min": 129.20612357666363,
+        "throughput_max": 132.26770026456438,
+        "rss_delta_mb": 29.49120000000039,
+        "repeats": [
+          {
+            "mean_ms": 120.96679664042313,
+            "p50_ms": 121.42299998959061,
+            "p95_ms": 122.72288970416412,
+            "std_ms": 1.4911007202621436,
+            "throughput_img_s": 132.26770026456438
+          },
+          {
+            "mean_ms": 123.52507584029809,
+            "p50_ms": 122.60368801071309,
+            "p95_ms": 132.48622284154408,
+            "std_ms": 4.332193205184047,
+            "throughput_img_s": 129.52835601320274
+          },
+          {
+            "mean_ms": 123.83314007951412,
+            "p50_ms": 123.77325051056687,
+            "p95_ms": 125.01805174251786,
+            "std_ms": 0.739409984539667,
+            "throughput_img_s": 129.20612357666363
+          }
+        ]
+      }
+    ]
+  }
+}

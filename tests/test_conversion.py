@@ -2,7 +2,7 @@ import os
 
 import onnx
 
-PATH = "models/resnet50.onnx"
+PATH = os.environ.get("ONNX_PATH", "models/resnet50.onnx")
 
 
 def dims(t):

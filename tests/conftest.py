@@ -1,4 +1,5 @@
 import glob
+import os
 
 import numpy as np
 import onnxruntime as ort
@@ -11,7 +12,7 @@ from src.inference_engine import TorchRunner
 from src.model_loader import load_model
 from src.runner_factory import build_runners
 
-ONNX_PATH = "models/resnet50.onnx"
+ONNX_PATH = os.environ.get("ONNX_PATH", "models/resnet50.onnx")
 CONFIG_PATH = "configs/validation_config.yaml"
 WNIDS = ["n01440764", "n02102040", "n02979186", "n03000684", "n03028079",
          "n03394916", "n03417042", "n03425413", "n03445777", "n03888257"]

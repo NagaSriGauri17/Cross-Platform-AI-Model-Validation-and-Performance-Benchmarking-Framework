@@ -19,7 +19,7 @@ from src.report_generator import write_reports
 from src.runner_factory import build_runners
 from src.validation_engine import compare
 
-ONNX_PATH = "models/resnet50.onnx"
+ONNX_PATH = os.environ.get("ONNX_PATH", "models/resnet50.onnx")
 WNIDS = ["n01440764", "n02102040", "n02979186", "n03000684", "n03028079",
          "n03394916", "n03417042", "n03425413", "n03445777", "n03888257"]
 IMAGES_PER_CLASS = 4
